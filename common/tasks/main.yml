@@ -1,2 +1,7 @@
 ---
 # tasks file for common
+- name: creation role + GID 1500
+  group:
+    name: slurm
+    gid: 1500
+    state: present
