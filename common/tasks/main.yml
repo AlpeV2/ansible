@@ -1,11 +1,10 @@
 ---
 # tasks file for common
 - name: creation role + GID 1500
-  group:
+  ansible.builtin.group:
     name: slurm
     gid: 1500
     state: present
-    import_role: common
 
 - name: creation user
   ansible.builtin.user:
