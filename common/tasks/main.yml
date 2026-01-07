@@ -5,3 +5,10 @@
     name: slurm
     gid: 1500
     state: present
+    import_role: common
+
+- name: creation user
+  ansible.builtin.user:
+    name: test
+    uid: 1500
+    group: slurm
