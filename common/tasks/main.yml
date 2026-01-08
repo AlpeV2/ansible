@@ -11,3 +11,7 @@
     name: test
     uid: 1500
     group: slurm
+
+- name: installation munge
+  ansible.builtin.import_role:
+    name: munge
