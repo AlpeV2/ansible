@@ -1,2 +1,11 @@
 ---
+
 # tasks file for lvm
+
+- name: creation logical volume group
+  community.general.lvg:
+    vg: vg-nfs-server
+    pvs:
+    - /dev/sdd
+    - /dev/sdb
+    - /dev/sdc
