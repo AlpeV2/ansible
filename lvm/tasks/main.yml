@@ -9,3 +9,10 @@
     - /dev/sdd
     - /dev/sdb
     - /dev/sdc
+
+- name: Create a logical volume
+  community.general.lvol:
+    vg: vg-nfs-server
+    lv: lv-nfs-server
+    size: 100%FREE
+    shrink: false
