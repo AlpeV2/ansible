@@ -15,3 +15,12 @@
 - name: installation munge
   ansible.builtin.import_role:
     name: munge
+
+- name: Configure /etc/hosts
+  blockinfile:
+    path: /etc/hosts
+    block: |
+      192.168.94.152 controller
+      192.168.94.194 worker0
+      192.168.94.146 worker1
+    state: present
