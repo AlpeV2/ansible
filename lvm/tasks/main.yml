@@ -19,6 +19,6 @@
 
 - name: create a filesystem ext4
   community.general.filesystem:
-  state: present
-  fstype: ext4
-  dev: /dev/sda
+    state: present
+    fstype: ext4
+    dev: /dev/sda
