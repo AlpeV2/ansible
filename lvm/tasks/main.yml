@@ -22,3 +22,23 @@
     state: present
     fstype: ext4
     dev: /dev/sda
+
+- name: create a directory
+  ansible.builtin.file:
+    path: /dc
+    state: directory
+    mode: '0755'
+
+- name: mount /dc
+  ansible.posix.mount:
+    src: /dc
+    opts: defaults
+    state: mounted
+    dump: 0
+    passno: 2
+
+- name: Change file ownership
+  ansible.builtin.file:
+    path: /dc
+    owner: slurm
+    mode: '0644'
