@@ -1,0 +1,38 @@
+---
+# tasks file for nfs
+
+- name: Install nfs-kernel-server
+  ansible.builtin.apt:
+    name: nfs-kernel-server
+    state: present
+
+- name: Create directory exports.d
+  ansible.builtin.file:
+    path: /etc/exports.d
+    state: directory
+    mode: '0755'
+
+- name: Create directory exports
+  ansible.builtin.file:
+    path: /exports
+    state: directory
+    mode: '0755'
+
+- name: Create directory shared
+  ansible.builtin.file:
+    path: /exports/shared
+    state: directory
+    mode: '0755'
+
+- name: mount /dc
+  ansible.posix.mount:
+    src: /dc
+    path: /exports/shared
+    opts: bind
+    fstype: none
+    state: mounted
+
+- name: Copy of the files
+  ansible.builtin.copy:
+    dest: /etc/exports.d/dc.exports
+    content: /exports/ 192.168.94.0/24(ro,fsid=0,no_subtree_check) /exports/shared 192.168.94.146/32(rw,no_subtree_check,sync) 192.168.94.194/32(rw,no_subtree_check,sync)
