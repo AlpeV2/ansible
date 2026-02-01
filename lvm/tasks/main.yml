@@ -16,3 +16,9 @@
     lv: lv-nfs-server
     size: 100%FREE
     shrink: false
+
+- name: create a filesystem ext4
+  community.general.filesystem:
+  state: present
+  fstype: ext4
+  dev: /dev/sda
