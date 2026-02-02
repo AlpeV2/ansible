@@ -35,6 +35,7 @@
     path: /mnt/
     opts: defaults
     state: mounted
+    fstype: ext4
     dump: 0
     passno: 2
 
