@@ -8,7 +8,7 @@
 
 - name: creation user
   ansible.builtin.user:
-    name: test
+    name: slurm
     uid: 1500
     group: slurm
 
