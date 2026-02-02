@@ -30,7 +30,7 @@
 
 - name: create mount
   ansible.posix.mount:
-    src: /dev/vg-nfs-server/
+    src: /dev/vg-nfs-server/lv-nfs-server
     path: /dc
     opts: defaults
     state: mounted
