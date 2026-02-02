@@ -32,7 +32,7 @@
 - name: create mount
   ansible.posix.mount:
     src: /dc
-    path: /mnt/
+    path: /mnt
     opts: defaults
     state: mounted
     fstype: ext4
