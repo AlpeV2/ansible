@@ -29,9 +29,10 @@
     state: directory
     mode: '0755'
 
-- name: mount /dc
+- name: create mount
   ansible.posix.mount:
     src: /dc
+    path: /mnt/
     opts: defaults
     state: mounted
     dump: 0
