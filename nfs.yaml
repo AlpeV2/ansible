@@ -1,6 +1,7 @@
 ---
 - name: NFS server configuration
-  hosts: pamplemousse-controller
+  hosts: pamplemousse
   become: true
   roles:
   - lvm
+  - nfs
