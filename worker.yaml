@@ -1,5 +1,5 @@
 ---
-- hosts: pamplemousse-worker
+- hosts: pamplemousse-worker-*
 
   become: true
 
