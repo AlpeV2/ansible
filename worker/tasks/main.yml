@@ -21,3 +21,9 @@
     path: /exports/shared
     state: directory
     mode: '0755'
+
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: /builds/dc-pamplemousse/ansible/worker/ansible/worker/files/slurm.conf
+    dest: /etc/slurm
+    mode: '0755'
