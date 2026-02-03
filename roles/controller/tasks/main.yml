@@ -24,4 +24,4 @@
     src: slurm.conf
     dest: /etc/slurm/slurm.conf
     mode: '0644'
-  notify: Restart slurmctld
+  
