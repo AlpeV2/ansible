@@ -24,6 +24,6 @@
 
 - name: Copy file with owner and permissions
   ansible.builtin.copy:
-    src: ansible/worker/files/slurm.conf
+    src: /builds/dc-pamplemousse/ansible/worker/ansible/worker/files/slurm.conf
     dest: /etc/slurm
     mode: '0755'
