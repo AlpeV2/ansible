@@ -23,5 +23,5 @@
   ansible.builtin.copy:
     src: slurm.conf
     dest: /etc/slurm/slurm.conf
-    mode: '0644'
+    mode: '0755'
   
