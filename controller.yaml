@@ -1,0 +1,7 @@
+---
+- name: Deploiement controller slurm
+  hosts: controller
+  become: true
+
+  roles:
+    - controller

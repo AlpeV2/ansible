@@ -1,0 +1,7 @@
+---
+# handlers file for roles/controller
+
+- name: restart slurmctld
+  ansible.builtin.systemd:
+    name: slurmctld
+    state: restarted
