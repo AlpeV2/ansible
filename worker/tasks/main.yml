@@ -9,3 +9,21 @@
   ansible.builtin.apt:
     name: nfs-common
     state: present
+
+- name: Create directory /exports
+  ansible.builtin.file:
+    path: /exports
+    state: directory
+    mode: '0755'
+
+- name: Create directory /exports/shared
+  ansible.builtin.file:
+    path: /exports/shared
+    state: directory
+    mode: '0755'
+
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: ansible/worker/files/slurm.conf
+    dest: /etc/slurm
+    mode: '0755'
