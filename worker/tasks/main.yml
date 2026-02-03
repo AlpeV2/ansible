@@ -1,9 +1,11 @@
 ---
 # tasks file for worker
-- name: installation munge
-  ansible.builtin.import_role:
-    name: munge
+- name: install slurmd
+  ansible.builtin.apt:
+    name: slurmd
+    state: present
 
-- name: installation nfs-common
-  ansible.builtin.import_role:
+- name: install nfs-common
+  ansible.builtin.apt:
     name: nfs-common
+    state: present
