@@ -1,8 +1,9 @@
 ---
 
-
 # vous pouvez uncomment en fonction de votre avancement
-#- import_playbook: front.yaml
-#- import_playbook: db.yaml
-#- import_playbook: worker.yaml
+- import_playbook: common.yaml
+- import_playbook: controller.yaml
+- import_playbook: worker.yaml
+- import_playbook: munge.yaml
+- import_playbook: nfs.yaml
 ...
