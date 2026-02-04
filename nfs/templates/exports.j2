@@ -1,4 +1,5 @@
 /exports/shared \
-{% for host in groups['pamplemousse-worker'] %}
+{% set workers = groups['worker'] | select('match', '^pamplemousse-worker') | list %}
+{% for host in workers %}
 {{ hostvars[host].ansible_host }}/32(rw,no_subtree_check,sync){% if not loop.last %} \{% endif %}
 {% endfor %}
