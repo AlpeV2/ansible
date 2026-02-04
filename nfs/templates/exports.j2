@@ -1,0 +1,4 @@
+/exports/shared \
+{% for host in groups['workers'] -%}
+{{ hostvars[host]['ansible_default_ipv4']['address'] }}(ro,sync,no_subtree_check) \
+{% endfor %}

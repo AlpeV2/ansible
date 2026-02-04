@@ -32,6 +32,6 @@
     state: mounted
 
 - name: Copy of the files
-  ansible.builtin.copy:
+  ansible.builtin.template:
+    src: exports.j2
     dest: /etc/exports.d/dc.exports
-    content: /exports/ 192.168.94.0/24(ro,fsid=0,no_subtree_check) /exports/shared 192.168.94.146/32(rw,no_subtree_check,sync) 192.168.94.194/32(rw,no_subtree_check,sync)
