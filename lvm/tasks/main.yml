@@ -4,23 +4,20 @@
 
 - name: creation logical volume group
   community.general.lvg:
-    vg: vg-nfs-server
-    pvs:
-    - /dev/sdd
-    - /dev/sdb
-    - /dev/sdc
+    vg: "{{ nfs_vg_name }}"
+    pvs: "{{ nfs_disks: }}"
 
 - name: Create a logical volume
   community.general.lvol:
-    vg: vg-nfs-server
-    lv: lv-nfs-server
+    vg: "{{ nfs_vg_name }}"
+    lv: "{{ nfs_lg_name }}"
     size: 100%FREE
     shrink: false
 
 - name: create a filesystem ext4
   community.general.filesystem:
     fstype: ext4
-    dev: /dev/vg-nfs-server/lv-nfs-server
+    dev: "/dev/{{ nfs_vg_name }}/{{ nfs_lv_name }}"
 
 - name: create a directory
   ansible.builtin.file:
@@ -30,7 +27,7 @@
 
 - name: create mount
   ansible.posix.mount:
-    src: /dev/vg-nfs-server/lv-nfs-server
+    src: "/dev/{{ nfs_vg_name }}/{{ nfs_lv_name }}"
     path: /dc
     opts: defaults
     state: mounted

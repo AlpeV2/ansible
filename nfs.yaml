@@ -5,3 +5,11 @@
   roles:
   - lvm
   - nfs
+
+  vars:
+    nfs_vg_name: vg-nfs-server
+    nfs_lv_name: lv-nfs-server
+    nfs_disks:
+    - /dev/sdb
+    - /dev/sdc
+    - /dev/sdd
