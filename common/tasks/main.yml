@@ -20,7 +20,7 @@
   blockinfile:
     path: /etc/hosts
     block: |
-      192.168.94.152 controller
-      192.168.94.194 worker0
-      192.168.94.146 worker1
+      192.168.94.152 pamplemousse-controller
+      192.168.94.194 pamplemousse-worker-0
+      192.168.94.146 pamplemousse-worker-1
     state: present

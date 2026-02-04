@@ -1,3 +1,4 @@
 /exports/shared \
-192.168.94.146/32(rw,no_subtree_check,sync) \
-192.168.94.194/32(rw,no_subtree_check,sync)
+{% for host in groups['workers'] %}
+{{ hostvars[host].ansible_host }}/32(rw,no_subtree_check,sync){% if not loop.last %} \{% endif %}
+{% endfor %}
