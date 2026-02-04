@@ -10,7 +10,7 @@
 - name: Create a logical volume
   community.general.lvol:
     vg: "{{ nfs_vg_name }}"
-    lv: "{{ nfs_lg_name }}"
+    lv: "{{ nfs_lv_name }}"
     size: 100%FREE
     shrink: false
 
