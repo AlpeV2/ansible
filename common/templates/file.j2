@@ -1,3 +1,4 @@
+{% select('match', '^pamplemousse') | list %}
 {% for host in groups['pamplemousse'] %}
 {{ hostvars[host].ansible_host }} {{ host }}
 {% endfor %}
