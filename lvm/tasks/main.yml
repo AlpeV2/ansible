@@ -5,7 +5,7 @@
 - name: creation logical volume group
   community.general.lvg:
     vg: "{{ nfs_vg_name }}"
-    pvs: "{{ nfs_disks: }}"
+    pvs: "{{ nfs_disks }}"
 
 - name: Create a logical volume
   community.general.lvol:
