@@ -1,0 +1,35 @@
+---
+# tasks file for worker
+- name: install slurmd
+  ansible.builtin.apt:
+    name: slurmd
+    state: present
+
+- name: install nfs-common
+  ansible.builtin.apt:
+    name: nfs-common
+    state: present
+
+- name: Create directory /exports
+  ansible.builtin.file:
+    path: /exports
+    state: directory
+    mode: '0755'
+
+- name: Create directory /exports/shared
+  ansible.builtin.file:
+    path: /exports/shared
+    state: directory
+    mode: '0755'
+
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: slurm.conf
+    dest: /etc/slurm
+    mode: '0755'
+
+- name: Make sure a service unit running
+  ansible.builtin.systemd_service:
+    state: started
+    name: slurmd
+    enabled: true
