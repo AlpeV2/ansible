@@ -1,0 +1,26 @@
+---
+# tasks file for common
+- name: creation role + GID 1500
+  ansible.builtin.group:
+    name: slurm
+    gid: 1500
+    state: present
+
+- name: creation user
+  ansible.builtin.user:
+    name: slurm
+    uid: 1500
+    group: slurm
+
+- name: installation munge
+  ansible.builtin.import_role:
+    name: munge
+
+- name: Configure /etc/hosts
+  blockinfile:
+    path: /etc/hosts
+    block: |
+      192.168.94.152 controller
+      192.168.94.194 worker0
+      192.168.94.146 worker1
+    state: present

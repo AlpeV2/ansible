@@ -1,0 +1,7 @@
+---
+- hosts: pamplemousse
+
+  become: true
+
+  roles:
+  - munge

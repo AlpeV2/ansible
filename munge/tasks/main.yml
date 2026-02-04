@@ -1,0 +1,6 @@
+---
+- name: installation de munge
+  ansible.builtin.apt:
+    name: munge
+    state: present
+    update_cache: yes
