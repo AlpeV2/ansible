@@ -1,0 +1,7 @@
+---
+- name: Deploiement controller slurm
+  hosts: pamplemousse-controller
+  become: true
+
+  roles:
+    - controller

@@ -1,0 +1,27 @@
+---
+# tasks file for roles/controller
+- name: dl slurmctld
+  ansible.builtin.apt:
+    name: slurmctld
+    state: present
+    update_cache: yes
+
+
+- name: start de demarre slurmctld
+  ansible.builtin.systemd:
+    name: slurmctld
+    enabled: true
+    state: started
+
+- name: creer le dossier /etc/slurm
+  ansible.builtin.file:
+    path: /etc/slurm
+    state: directory
+    mode: '0755'
+
+- name: copie le slurm.conf
+  ansible.builtin.copy:
+    src: slurm.conf
+    dest: /etc/slurm/slurm.conf
+    mode: '0755'
+  
