@@ -1,4 +1,4 @@
 /exports/shared \
-{% for host in groups['workers'] %}
+{% for host in groups['worker'] %}
 {{ hostvars[host].ansible_host }}/32(rw,no_subtree_check,sync){% if not loop.last %} \{% endif %}
 {% endfor %}
