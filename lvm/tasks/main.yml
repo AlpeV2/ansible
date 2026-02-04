@@ -1,0 +1,45 @@
+---
+
+# tasks file for lvm
+
+- name: creation logical volume group
+  community.general.lvg:
+    vg: vg-nfs-server
+    pvs:
+    - /dev/sdd
+    - /dev/sdb
+    - /dev/sdc
+
+- name: Create a logical volume
+  community.general.lvol:
+    vg: vg-nfs-server
+    lv: lv-nfs-server
+    size: 100%FREE
+    shrink: false
+
+- name: create a filesystem ext4
+  community.general.filesystem:
+    fstype: ext4
+    dev: /dev/vg-nfs-server/lv-nfs-server
+
+- name: create a directory
+  ansible.builtin.file:
+    path: /dc
+    state: directory
+    mode: '0755'
+
+- name: create mount
+  ansible.posix.mount:
+    src: /dev/vg-nfs-server/lv-nfs-server
+    path: /dc
+    opts: defaults
+    state: mounted
+    fstype: ext4
+    dump: 0
+    passno: 2
+
+- name: Change file ownership
+  ansible.builtin.file:
+    path: /dc
+    owner: slurm
+    group: slurm
