@@ -31,7 +31,7 @@
     fstype: none
     state: mounted
 
-- name: Copy of the files
+- name: Copy of the files template
   ansible.builtin.template:
     src: exports.j2
     dest: /etc/exports.d/dc.exports
